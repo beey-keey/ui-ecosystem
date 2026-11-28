@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Ecosystem</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f8fafc;
+        color: #172554;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 64px 24px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        color: #64748b;
+      }
+
+      .eyebrow {
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .applications {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        margin-top: 48px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+      }
+
+      .card h2 {
+        font-size: 1.25rem;
+        margin: 0;
+      }
+
+      .card p {
+        flex: 1;
+      }
+
+      a {
+        color: #1d4ed8;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid #e2e8f0;
+        color: #64748b;
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">Master's Thesis · 2026</div>
+
+        <h1>Reusable UI Ecosystem</h1>
+
+        <p>
+          Integration architectures for unified and reusable user interfaces in software ecosystems.
+        </p>
+      </header>
+
+      <section class="applications" aria-label="Applications">
+        <article class="card">
+          <h2>Task Management</h2>
+          <p>Task organization, priorities and progress tracking.</p>
+          <a href="./task-management/">Open application →</a>
+        </article>
+
+        <article class="card">
+          <h2>Inventory Management</h2>
+          <p>Product management and inventory monitoring.</p>
+          <a href="./inventory-management/">Open application →</a>
+        </article>
+
+        <article class="card">
+          <h2>Component Showcase</h2>
+          <p>Reusable components, design tokens and multi-brand theming.</p>
+          <a href="./component-showcase/">Open showcase →</a>
+        </article>
+      </section>
+
+      <footer>Technical University of Sofia · Plovdiv Branch</footer>
+    </main>
+  </body>
+</html>

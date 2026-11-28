@@ -1,0 +1,97 @@
+name: Continuous Deployment
+
+on:
+  workflow_run:
+    workflows:
+      - Continuous Integration
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build applications for deployment
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout validated commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Task Management
+        run: pnpm --filter task-management build
+        env:
+          DEPLOY_BASE_PATH: /ui-ecosystem/task-management/
+          VITE_ROUTER_MODE: hash
+
+      - name: Build Inventory Management
+        run: pnpm --filter inventory-management build
+        env:
+          DEPLOY_BASE_PATH: /ui-ecosystem/inventory-management/
+          VITE_ROUTER_MODE: hash
+
+      - name: Build Component Showcase
+        run: pnpm --filter ecosystem-component-showcase build
+        env:
+          DEPLOY_BASE_PATH: /ui-ecosystem/component-showcase/
+
+      - name: Prepare deployment directory
+        run: |
+          mkdir -p dist/task-management
+          mkdir -p dist/inventory-management
+          mkdir -p dist/component-showcase
+
+          cp -R apps/task-management/dist/. dist/task-management/
+          cp -R apps/inventory-management/dist/. dist/inventory-management/
+          cp -R apps/component-showcase/dist/. dist/component-showcase/
+
+          cp deployment/index.html dist/index.html
+
+          touch dist/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload deployment artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy applications
+        id: deployment
+        uses: actions/deploy-pages@v4
